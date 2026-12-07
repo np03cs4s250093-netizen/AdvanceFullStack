@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #1f2937; margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5; }
+a { color: #1d4ed8; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+.navbar { background: #1f2937; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+.navbar a { color: #fff; text-decoration: none; }
+.navbar div { display: flex; gap: 24px; }
+.navbar .brand { font-weight: 600; font-size: 20px; }
+.navbar a.active { border-bottom: 2px solid #fff; }
+.navbar :focus-visible { outline-color: #fff; }
+.container { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 32px; font-weight: 600; margin: 0 0 24px; }
+.footer { background: #f3f4f6; color: #525252; text-align: center; padding: 16px; font-size: 14px; }
+.footer p { margin: 0; }
+.btn { display: inline-block; background: #2563eb; color: #fff; border: 0; border-radius: 4px; padding: 8px 16px; text-decoration: none; cursor: pointer; font: inherit; }
+.btn:hover { background: #1d4ed8; text-decoration: none; }
+.alert { padding: 12px 16px; margin-bottom: 16px; border-radius: 4px; }
+.alert-success { background: #e6f4ea; color: #137333; }
+.table-wrapper { overflow-x: auto; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+th { background: #f3f4f6; font-weight: 600; }
+.actions { white-space: nowrap; }
+.actions a { margin-right: 8px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 4px; }
+.form-group input:not([type="checkbox"]):not([type="hidden"]), .form-group select, .form-group textarea { width: 100%; max-width: 400px; padding: 8px; border: 1px solid #767676; border-radius: 4px; font: inherit; }
+.form-group textarea { min-height: 96px; }
+.form-group.checkbox label { display: inline; }
+.error { color: #b91c1c; font-size: 14px; margin: 4px 0 0; }
+.inline-form { display: inline; }
