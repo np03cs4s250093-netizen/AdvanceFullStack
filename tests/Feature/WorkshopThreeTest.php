@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -52,6 +53,9 @@ class WorkshopThreeTest extends TestCase
 
     public function test_course_api_crud(): void
     {
+        $token = User::factory()->create()->createToken('workshop-test');
+        $this->withToken($token->plainTextToken);
+
         $course = ['name' => 'PHP Basics', 'duration' => 4, 'fee' => 19.99, 'difficulty' => 'Easy'];
 
         $id = $this->postJson('/api/courses', $course)
@@ -75,6 +79,9 @@ class WorkshopThreeTest extends TestCase
 
     public function test_course_api_rejects_invalid_input(): void
     {
+        $token = User::factory()->create()->createToken('workshop-test');
+        $this->withToken($token->plainTextToken);
+
         $this->post('/api/courses', ['duration' => 0, 'fee' => -1, 'difficulty' => 'Unknown'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['name', 'duration', 'fee', 'difficulty']);

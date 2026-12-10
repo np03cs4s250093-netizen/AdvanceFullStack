@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Database\Factories\CourseFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -19,6 +21,15 @@ class Course extends Model
         'difficulty',
         'is_active',
     ];
+
+    /** @param Builder<Course> $query */
+    #[Scope]
+    protected function visibleTo(Builder $query, User $user): void
+    {
+        if (! $user->is_admin) {
+            $query->where('user_id', $user->id);
+        }
+    }
 
     protected function casts(): array
     {

@@ -30,3 +30,12 @@ th { background: #f3f4f6; font-weight: 600; }
 .form-group.checkbox label { display: inline; }
 .error { color: #b91c1c; font-size: 14px; margin: 4px 0 0; }
 .inline-form { display: inline; }
+.navbar div { flex-wrap: wrap; align-items: center; }
+.nav-button { padding: 0; border: 0; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.nav-button:hover { text-decoration: underline; }
+.list-search { margin-top: 16px; }
+.list-status { color: #525252; font-size: 14px; margin: 0; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; font-variant-numeric: tabular-nums; }
+.pagination button { padding: 8px 12px; border: 1px solid #767676; border-radius: 4px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.pagination button:enabled:hover { background: #f3f4f6; }
+.pagination button:disabled { color: #616161; border-color: #ccc; background: #f3f4f6; cursor: default; }

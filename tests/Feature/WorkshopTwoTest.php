@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Course;
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
@@ -73,6 +74,9 @@ class WorkshopTwoTest extends TestCase
 
     public function test_missing_records_return_not_found(): void
     {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
         $this->get(route('students.show', 9999))->assertNotFound();
         $this->get(route('students.edit', 9999))->assertNotFound();
         $this->put(route('students.update', 9999), [])->assertNotFound();
@@ -85,6 +89,9 @@ class WorkshopTwoTest extends TestCase
 
     public function test_invalid_course_is_rejected_without_saving(): void
     {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
         $this->from(route('courses.create'))->post(route('courses.store'), [
             'name' => '',
             'duration' => 0,
@@ -99,7 +106,10 @@ class WorkshopTwoTest extends TestCase
 
     public function test_unchecking_active_deactivates_course(): void
     {
-        $course = Course::factory()->create();
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $course = Course::factory()->state(['user_id' => $user->id])->create();
 
         $this->put(route('courses.update', $course), [
             'name' => $course->name,
@@ -118,7 +128,10 @@ class WorkshopTwoTest extends TestCase
 
     public function test_failed_course_update_keeps_unchecked_status_and_does_not_save(): void
     {
-        $course = Course::factory()->create(['name' => 'PHP Basics']);
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $course = Course::factory()->state(['user_id' => $user->id])->create(['name' => 'PHP Basics']);
 
         $this->from(route('courses.edit', $course))->put(route('courses.update', $course), [
             'name' => 'Changed Name',
@@ -137,6 +150,9 @@ class WorkshopTwoTest extends TestCase
 
     public function test_student_and_course_pages_share_navigation_and_footer(): void
     {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
         $this->get(route('students.index'))->assertOk()
             ->assertSee('Training Institute Management System')
             ->assertSee(route('courses.index'), false)
@@ -147,12 +163,13 @@ class WorkshopTwoTest extends TestCase
             ->assertSee('aria-current="page"', false);
     }
 
-    public function test_student_names_are_escaped_in_the_list(): void
+    public function test_student_list_leaves_rows_to_javascript(): void
     {
         Student::factory()->create(['name' => '<script>alert(1)</script>']);
 
         $this->get(route('students.index'))->assertOk()
-            ->assertSee('<script>alert(1)</script>')
+            ->assertSee('<tbody id="student-table-body"></tbody>', false)
+            ->assertDontSee('<script>alert(1)</script>')
             ->assertDontSee('<script>alert(1)</script>', false);
     }
 }
